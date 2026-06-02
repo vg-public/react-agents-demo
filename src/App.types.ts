@@ -1,1 +1,1 @@
-export interface AppProps {}
+export type AppProps = Record<string, never>;
