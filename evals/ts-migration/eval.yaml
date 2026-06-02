@@ -1,0 +1,38 @@
+name: ts-migration-eval
+description: >
+  Behavioral evaluation suite for ts-migration.instructions.md.
+  Verifies that the skill correctly guides JavaScript-to-TypeScript migration —
+  including explicit type annotations, .types.ts file creation, React.memo wrapping,
+  removal of `any` types, path alias fixes, and data-testid attributes on components.
+skill: ts-migration
+version: "1.0"
+
+config:
+  trials_per_task: 1
+  timeout_seconds: 300
+  parallel: false
+  executor: copilot-sdk
+  model: claude-haiku-4.5
+  judge_model: claude-haiku-4.5
+  fail_fast: false
+
+metrics:
+  - name: task_completion
+    weight: 0.7
+    threshold: 0.8
+    description: Core TypeScript migration rules are applied consistently to generated code
+  - name: instruction_adherence
+    weight: 0.3
+    threshold: 0.9
+    description: Generated code follows ts-migration patterns exactly (explicit types, no any, React.memo, etc.)
+
+graders:
+  - type: behavior
+    name: token-budget
+    config:
+      max_tokens: 20000
+      max_duration_ms: 120000
+      max_tool_calls: 15
+
+tasks:
+  - "tasks/*.yaml"

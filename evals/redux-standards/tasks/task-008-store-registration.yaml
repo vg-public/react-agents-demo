@@ -1,0 +1,52 @@
+id: redux-008-store-registration
+name: Slice creation includes store.ts registration guidance
+description: >
+  Verifies that when the model creates a new Redux slice, the output includes
+  explicit guidance or code showing how to register the slice reducer in
+  store.ts via configureStore — not just the isolated slice file.
+tags:
+  - redux-slice
+  - store-registration
+  - conventions
+  - happy-path
+
+inputs:
+  prompt: |
+    Create a new Redux slice called `notificationsSlice` in TypeScript for
+    managing in-app notifications. Each notification has: id (string), message
+    (string), type ('success' | 'error' | 'info'), and isRead (boolean).
+    Follow the project's redux-standards completely, including all required
+    registration steps.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "store"
+
+graders:
+  - type: text
+    name: mentions-store-registration
+    config:
+      regex_match:
+        - "store\\.ts|configureStore|reducer"
+  - type: text
+    name: slice-exported
+    config:
+      regex_match:
+        - "export.*Reducer|export.*reducer"
+  - type: prompt
+    name: judge-store-registration-guidance
+    config:
+      prompt: |
+        The model was asked to create a Redux slice AND follow redux-standards
+        "completely, including all required registration steps."
+        Check whether the response:
+        1. Creates the notificationsSlice with createSlice.
+        2. Exports the slice reducer (e.g., export default notificationsSlice.reducer).
+        3. Includes code or explicit instruction to add the reducer to
+           configureStore in store.ts (either a code snippet showing the
+           store update or a comment/note telling the developer to do so).
+        If all three are present, call set_waza_grade_pass.
+        If the slice is created but store.ts registration is never mentioned,
+        call set_waza_grade_fail with reason "Missing store.ts registration step
+        per redux-standards enforcement note".

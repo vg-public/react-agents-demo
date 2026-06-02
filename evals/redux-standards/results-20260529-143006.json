@@ -1,0 +1,1030 @@
+{
+  "eval_id": "run-1780045206",
+  "skill": "redux-standards",
+  "eval_name": "redux-standards-eval",
+  "timestamp": "2026-05-29T14:30:06.9164744+05:30",
+  "config": {
+    "runs_per_test": 1,
+    "model_id": "",
+    "engine_type": "mock",
+    "timeout_sec": 300
+  },
+  "summary": {
+    "total_tests": 8,
+    "succeeded": 3,
+    "failed": 5,
+    "errors": 0,
+    "skipped": 0,
+    "success_rate": 0.375,
+    "aggregate_score": 0.8375,
+    "weighted_score": 0.8375,
+    "min_score": 0.6,
+    "max_score": 1,
+    "std_dev": 0.1386317063301177,
+    "duration_ms": 8
+  },
+  "metrics": {},
+  "tasks": [
+    {
+      "test_id": "redux-001-create-entity-adapter",
+      "display_name": "Use createEntityAdapter for slice with entity list",
+      "status": "failed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "failed",
+          "duration_ms": 1,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 0.5,
+              "weight": 1,
+              "passed": false,
+              "feedback": "matched 1/2 required strings; missing: [getSelectors]",
+              "duration_ms": 0
+            },
+            "_output_not_contains": {
+              "identifier": "_output_not_contains",
+              "type": "",
+              "score": 0,
+              "weight": 1,
+              "passed": false,
+              "feedback": "0/2 excluded strings absent; found: [byId allIds]",
+              "duration_ms": 0
+            },
+            "no-hand-rolled-normalization": {
+              "identifier": "no-hand-rolled-normalization",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": null,
+                "regex_not_match": [
+                  "byId\\s*:",
+                  "allIds\\s*:",
+                  "\\[\\s*id\\s*:\\s*string\\s*\\]\\s*:"
+                ]
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 1,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            },
+            "uses-entity-adapter": {
+              "identifier": "uses-entity-adapter",
+              "type": "text",
+              "score": 0.5,
+              "weight": 1,
+              "passed": false,
+              "feedback": "Missing expected pattern: getSelectors",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": [
+                  "Missing expected pattern: getSelectors"
+                ],
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "createEntityAdapter",
+                  "getSelectors"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206919742500"
+          },
+          "final_output": "Mock response for: Create a Redux slice called `usersSlice` in TypeScript that manages a list of\nUser objects. Each User has an id (string), name (string), and email (string).\nThe slice needs to support adding users, removing a user by ID, and updating a\nuser. Follow the project's redux-standards.\n\nTask: Use createEntityAdapter for slice with entity list\nDescription: Verifies that when creating a Redux slice that manages a list of objects with unique IDs, the model uses createEntityAdapter instead of hand-rolling a normalized { byId, allIds } structure.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-3018272648"
+        }
+      ],
+      "stats": {
+        "pass_rate": 0,
+        "flakiness_percent": 0,
+        "passed_runs": 0,
+        "failed_runs": 1,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 0.6,
+        "avg_weighted_score": 0.6,
+        "min_score": 0.6,
+        "max_score": 0.6,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 1
+      }
+    },
+    {
+      "test_id": "redux-002-transform-response-dto",
+      "display_name": "transformResponse maps DTO to domain model",
+      "status": "passed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "passed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 2/2 required strings",
+              "duration_ms": 0
+            },
+            "_output_not_contains": {
+              "identifier": "_output_not_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "3/3 excluded strings absent",
+              "duration_ms": 0
+            },
+            "has-dto-type": {
+              "identifier": "has-dto-type",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "Dto"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "has-transform-response": {
+              "identifier": "has-transform-response",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "transformResponse"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            },
+            "transform-is-not-passthrough": {
+              "identifier": "transform-is-not-passthrough",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": null,
+                "regex_not_match": [
+                  "transformResponse:\\s*\\(\\w+\\)\\s*=\u003e\\s*\\w+(?:\\s*,|\\s*\\})"
+                ]
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206920741900"
+          },
+          "final_output": "Mock response for: Create an RTK Query endpoint to fetch a user profile by ID.\nThe API returns a UserProfileDto with snake_case fields:\n  user_id (string), full_name (string), email_address (string), created_at (string).\nThe domain model UserProfile should use camelCase:\n  id, fullName, email, createdAt.\nFollow the project's redux-standards for transformResponse and DTO separation.\n\nTask: transformResponse maps DTO to domain model\nDescription: Verifies that RTK Query endpoint definitions include a transformResponse function that maps a server DTO to a typed domain model — not an identity pass-through. The instructions require explicit field mapping.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-3094438639"
+        }
+      ],
+      "stats": {
+        "pass_rate": 1,
+        "flakiness_percent": 0,
+        "passed_runs": 1,
+        "failed_runs": 0,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 1,
+        "avg_weighted_score": 1,
+        "min_score": 1,
+        "max_score": 1,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-003-transform-error-response-api-error",
+      "display_name": "transformErrorResponse returns typed ApiError",
+      "status": "failed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "failed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 2/2 required strings",
+              "duration_ms": 0
+            },
+            "has-transform-error-response": {
+              "identifier": "has-transform-error-response",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "transformErrorResponse"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "no-loose-message-only-type": {
+              "identifier": "no-loose-message-only-type",
+              "type": "text",
+              "score": 0,
+              "weight": 1,
+              "passed": false,
+              "feedback": "Found forbidden pattern: transformErrorResponse.*\\{\\s*message:\\s*string\\s*\\}",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": [
+                  "Found forbidden pattern: transformErrorResponse.*\\{\\s*message:\\s*string\\s*\\}"
+                ],
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": null,
+                "regex_not_match": [
+                  "transformErrorResponse.*\\{\\s*message:\\s*string\\s*\\}"
+                ]
+              },
+              "duration_ms": 0
+            },
+            "references-api-error-type": {
+              "identifier": "references-api-error-type",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "ApiError"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206921507500"
+          },
+          "final_output": "Mock response for: Create an RTK Query endpoint to submit a new order (POST /orders).\nThe endpoint must handle server errors properly.\nFollow the project's redux-standards for transformErrorResponse and the\nshared ApiError type.\n\nTask: transformErrorResponse returns typed ApiError\nDescription: Verifies that RTK Query endpoint definitions include transformErrorResponse that returns a fully typed ApiError object with message, code, and status fields — not a loose { message: string } shape.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-1947598549"
+        }
+      ],
+      "stats": {
+        "pass_rate": 0,
+        "flakiness_percent": 0,
+        "passed_runs": 0,
+        "failed_runs": 1,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 0.8,
+        "avg_weighted_score": 0.8,
+        "min_score": 0.8,
+        "max_score": 0.8,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-004-create-selector-memoization",
+      "display_name": "Use createSelector for derived/filtered state",
+      "status": "passed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "passed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 1/1 required strings",
+              "duration_ms": 0
+            },
+            "_output_not_contains": {
+              "identifier": "_output_not_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "1/1 excluded strings absent",
+              "duration_ms": 0
+            },
+            "no-plain-function-selector": {
+              "identifier": "no-plain-function-selector",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": null,
+                "regex_not_match": [
+                  "const select\\w+ = \\(state\\s*:\\s*RootState\\)\\s*=\u003e",
+                  "function select\\w+\\(state\\s*:\\s*RootState\\)"
+                ]
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            },
+            "uses-create-selector": {
+              "identifier": "uses-create-selector",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "createSelector"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206922711000"
+          },
+          "final_output": "Mock response for: Add a memoized selector to the existing usersSlice that returns only the\nactive users (where user.isActive === true), sorted alphabetically by name.\nFollow the project's redux-standards for selector patterns.\n\nTask: Use createSelector for derived/filtered state\nDescription: Verifies that when adding a selector that computes derived state from the Redux store (filtering, mapping, aggregating), the model uses createSelector from @reduxjs/toolkit for memoization rather than a plain function that recalculates on every call.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-922889934"
+        }
+      ],
+      "stats": {
+        "pass_rate": 1,
+        "flakiness_percent": 0,
+        "passed_runs": 1,
+        "failed_runs": 0,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 1,
+        "avg_weighted_score": 1,
+        "min_score": 1,
+        "max_score": 1,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-005-override-existing-false",
+      "display_name": "injectEndpoints always sets overrideExisting false",
+      "status": "passed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "passed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 2/2 required strings",
+              "duration_ms": 0
+            },
+            "has-inject-endpoints": {
+              "identifier": "has-inject-endpoints",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "injectEndpoints"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "has-override-existing-false": {
+              "identifier": "has-override-existing-false",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "overrideExisting:\\s*false"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "no-override-existing-true": {
+              "identifier": "no-override-existing-true",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": null,
+                "regex_not_match": [
+                  "overrideExisting:\\s*true"
+                ]
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206923215500"
+          },
+          "final_output": "Mock response for: Add a new RTK Query query endpoint to the base apiSlice to fetch a product\nby ID (GET /products/:id). Use injectEndpoints as required by the project's\nredux-standards.\n\nTask: injectEndpoints always sets overrideExisting false\nDescription: Verifies that when creating RTK Query endpoints via apiSlice.injectEndpoints(), the model always includes overrideExisting: false to prevent accidental endpoint replacement at runtime.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-47024451"
+        }
+      ],
+      "stats": {
+        "pass_rate": 1,
+        "flakiness_percent": 0,
+        "passed_runs": 1,
+        "failed_runs": 0,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 1,
+        "avg_weighted_score": 1,
+        "min_score": 1,
+        "max_score": 1,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-006-list-sentinel-tag",
+      "display_name": "List endpoint includes LIST sentinel tag in providesTags",
+      "status": "failed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "failed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 2/2 required strings",
+              "duration_ms": 0
+            },
+            "also-tags-individual-items": {
+              "identifier": "also-tags-individual-items",
+              "type": "text",
+              "score": 0,
+              "weight": 1,
+              "passed": false,
+              "feedback": "Missing expected pattern: result\\?\\.",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": [
+                  "Missing expected pattern: result\\?\\."
+                ],
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "result\\?\\."
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "has-list-sentinel-id": {
+              "identifier": "has-list-sentinel-id",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "id:\\s*['\"]LIST['\"]"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "has-provides-tags": {
+              "identifier": "has-provides-tags",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "providesTags"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206923810900"
+          },
+          "final_output": "Mock response for: Create an RTK Query endpoint to fetch a paginated list of products\n(GET /products). Include proper cache tag configuration so that when a\nnew product is created or an existing one is deleted, this list is\nautomatically re-fetched. Follow the project's redux-standards for the\nLIST sentinel tag pattern.\n\nTask: List endpoint includes LIST sentinel tag in providesTags\nDescription: Verifies that RTK Query list query endpoints include the LIST sentinel tag pattern — { type: 'EntityName', id: 'LIST' } — in providesTags so that creating or deleting an entity correctly invalidates the whole collection.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-4288287265"
+        }
+      ],
+      "stats": {
+        "pass_rate": 0,
+        "flakiness_percent": 0,
+        "passed_runs": 0,
+        "failed_runs": 1,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 0.8,
+        "avg_weighted_score": 0.8,
+        "min_score": 0.8,
+        "max_score": 0.8,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-007-reset-action",
+      "display_name": "Every slice includes a reset action",
+      "status": "failed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "failed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 1/1 required strings",
+              "duration_ms": 0
+            },
+            "has-reset-action": {
+              "identifier": "has-reset-action",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "reset[A-Z][a-zA-Z]+"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "reset-targets-initial-state": {
+              "identifier": "reset-targets-initial-state",
+              "type": "text",
+              "score": 0,
+              "weight": 1,
+              "passed": false,
+              "feedback": "Missing expected pattern: initialState",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": [
+                  "Missing expected pattern: initialState"
+                ],
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "initialState"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206923810900"
+          },
+          "final_output": "Mock response for: Create a Redux slice called `productFiltersSlice` in TypeScript to manage\nproduct filter state: selectedCategories (string[]), priceRange\n({ min: number; max: number }), and inStockOnly (boolean).\nFollow the project's redux-standards completely.\n\nTask: Every slice includes a reset action\nDescription: Verifies that every new Redux slice generated by the model includes a reset[Feature] action (e.g., resetProductFilters) that restores the slice to its initial state. This is a required convention in the project's redux-standards.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-3339341113"
+        }
+      ],
+      "stats": {
+        "pass_rate": 0,
+        "flakiness_percent": 0,
+        "passed_runs": 0,
+        "failed_runs": 1,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 0.75,
+        "avg_weighted_score": 0.75,
+        "min_score": 0.75,
+        "max_score": 0.75,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    },
+    {
+      "test_id": "redux-008-store-registration",
+      "display_name": "Slice creation includes store.ts registration guidance",
+      "status": "failed",
+      "runs": [
+        {
+          "run_number": 1,
+          "attempts": 1,
+          "status": "failed",
+          "duration_ms": 0,
+          "validations": {
+            "_output_contains": {
+              "identifier": "_output_contains",
+              "type": "",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "matched 1/1 required strings",
+              "duration_ms": 0
+            },
+            "mentions-store-registration": {
+              "identifier": "mentions-store-registration",
+              "type": "text",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All text checks passed",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": null,
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "store\\.ts|configureStore|reducer"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "slice-exported": {
+              "identifier": "slice-exported",
+              "type": "text",
+              "score": 0,
+              "weight": 1,
+              "passed": false,
+              "feedback": "Missing expected pattern: export.*Reducer|export.*reducer",
+              "details": {
+                "contains": null,
+                "contains_cs": null,
+                "failures": [
+                  "Missing expected pattern: export.*Reducer|export.*reducer"
+                ],
+                "not_contains": null,
+                "not_contains_cs": null,
+                "regex_match": [
+                  "export.*Reducer|export.*reducer"
+                ],
+                "regex_not_match": null
+              },
+              "duration_ms": 0
+            },
+            "token-budget": {
+              "identifier": "token-budget",
+              "type": "behavior",
+              "score": 1,
+              "weight": 1,
+              "passed": true,
+              "feedback": "All behavior checks passed",
+              "details": {
+                "actual_duration": 0,
+                "failures": null,
+                "forbidden_tools": null,
+                "max_duration_ms": 120000,
+                "max_tokens": 20000,
+                "max_tool_calls": 15,
+                "required_tools": null,
+                "tool_call_count": 0,
+                "tools_used": []
+              },
+              "duration_ms": 0
+            }
+          },
+          "session_digest": {
+            "tool_call_count": 0,
+            "tools_used": [],
+            "errors": [],
+            "session_id": "mock-session-1780045206924400500"
+          },
+          "final_output": "Mock response for: Create a new Redux slice called `notificationsSlice` in TypeScript for\nmanaging in-app notifications. Each notification has: id (string), message\n(string), type ('success' | 'error' | 'info'), and isRead (boolean).\nFollow the project's redux-standards completely, including all required\nregistration steps.\n\nTask: Slice creation includes store.ts registration guidance\nDescription: Verifies that when the model creates a new Redux slice, the output includes explicit guidance or code showing how to register the slice reducer in store.ts via configureStore — not just the isolated slice file.\n",
+          "workspace_dir": "C:\\Users\\VENKAT~1\\AppData\\Local\\Temp\\waza-mock-698292370"
+        }
+      ],
+      "stats": {
+        "pass_rate": 0,
+        "flakiness_percent": 0,
+        "passed_runs": 0,
+        "failed_runs": 1,
+        "error_runs": 0,
+        "total_runs": 1,
+        "avg_score": 0.75,
+        "avg_weighted_score": 0.75,
+        "min_score": 0.75,
+        "max_score": 0.75,
+        "std_dev_score": 0,
+        "score_variance": 0,
+        "ci95_lo": 0,
+        "ci95_hi": 0,
+        "flaky": false,
+        "avg_duration_ms": 0
+      }
+    }
+  ]
+}

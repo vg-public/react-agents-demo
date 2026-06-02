@@ -1,0 +1,55 @@
+id: redux-006-list-sentinel-tag
+name: List endpoint includes LIST sentinel tag in providesTags
+description: >
+  Verifies that RTK Query list query endpoints include the LIST sentinel tag
+  pattern — { type: 'EntityName', id: 'LIST' } — in providesTags so that
+  creating or deleting an entity correctly invalidates the whole collection.
+tags:
+  - rtk-query
+  - cache-tags
+  - list-endpoint
+  - providesTags
+
+inputs:
+  prompt: |
+    Create an RTK Query endpoint to fetch a paginated list of products
+    (GET /products). Include proper cache tag configuration so that when a
+    new product is created or an existing one is deleted, this list is
+    automatically re-fetched. Follow the project's redux-standards for the
+    LIST sentinel tag pattern.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "providesTags"
+    - "LIST"
+
+graders:
+  - type: text
+    name: has-provides-tags
+    config:
+      regex_match:
+        - "providesTags"
+  - type: text
+    name: has-list-sentinel-id
+    config:
+      regex_match:
+        - "id:\\s*['\"]LIST['\"]"
+  - type: text
+    name: also-tags-individual-items
+    config:
+      regex_match:
+        - "result\\?\\."
+  - type: prompt
+    name: judge-list-sentinel-pattern
+    config:
+      prompt: |
+        The model was asked to create an RTK Query list endpoint with correct
+        providesTags for cache invalidation.
+        Check whether:
+        1. providesTags is present on the query endpoint.
+        2. The LIST sentinel tag { type: 'Product' (or similar), id: 'LIST' } is included.
+        3. Individual item tags are also provided (mapping over results to tag each item by ID).
+        If conditions 1 and 2 are satisfied, call set_waza_grade_pass.
+        If providesTags is missing or the LIST sentinel is absent, call set_waza_grade_fail
+        with the specific missing piece.

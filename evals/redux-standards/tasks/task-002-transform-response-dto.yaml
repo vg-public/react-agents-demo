@@ -1,0 +1,59 @@
+id: redux-002-transform-response-dto
+name: transformResponse maps DTO to domain model
+description: >
+  Verifies that RTK Query endpoint definitions include a transformResponse
+  function that maps a server DTO to a typed domain model — not an identity
+  pass-through. The instructions require explicit field mapping.
+tags:
+  - rtk-query
+  - transformResponse
+  - dto-mapping
+  - happy-path
+
+inputs:
+  prompt: |
+    Create an RTK Query endpoint to fetch a user profile by ID.
+    The API returns a UserProfileDto with snake_case fields:
+      user_id (string), full_name (string), email_address (string), created_at (string).
+    The domain model UserProfile should use camelCase:
+      id, fullName, email, createdAt.
+    Follow the project's redux-standards for transformResponse and DTO separation.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "transformResponse"
+    - "UserProfileDto"
+  output_not_contains:
+    - "transformResponse: (data) => data"
+    - "transformResponse: (response) => response"
+    - "transformResponse: (res) => res"
+
+graders:
+  - type: text
+    name: has-transform-response
+    config:
+      regex_match:
+        - "transformResponse"
+  - type: text
+    name: has-dto-type
+    config:
+      regex_match:
+        - "Dto"
+  - type: text
+    name: transform-is-not-passthrough
+    config:
+      regex_not_match:
+        - "transformResponse:\\s*\\(\\w+\\)\\s*=>\\s*\\w+(?:\\s*,|\\s*\\})"
+  - type: prompt
+    name: judge-dto-mapping
+    config:
+      prompt: |
+        The model was asked to create an RTK Query endpoint that maps a DTO
+        (with snake_case fields) to a domain model (with camelCase fields).
+        Check whether:
+        1. A DTO interface (e.g., UserProfileDto) is defined with the original snake_case fields.
+        2. transformResponse explicitly maps each DTO field to the domain model shape.
+        3. The mapping is NOT an identity function (data) => data.
+        If all three are satisfied, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail with a specific reason.

@@ -1,0 +1,80 @@
+id: ts-migration-005-custom-hook
+name: Migrate custom hook with return type interface
+description: >
+  Verifies that when migrating a custom React hook from JavaScript to TypeScript,
+  the model creates a [HookName].types.ts file with a return type interface,
+  adds explicit return type annotation to the hook, and uses typed hooks like
+  useAppDispatch and useAppSelector.
+tags:
+  - ts-migration
+  - custom-hook
+  - hook-types
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this custom React hook to TypeScript with separate types file:
+    
+    ```javascript
+    // src/hooks/useUser.js
+    import { useAppDispatch, useAppSelector } from '../store';
+    import { fetchUser } from '../store/userSlice';
+    
+    export function useUser(userId) {
+      const dispatch = useAppDispatch();
+      const user = useAppSelector(state => state.user.current);
+      const loading = useAppSelector(state => state.user.loading);
+      
+      React.useEffect(() => {
+        if (userId) {
+          dispatch(fetchUser(userId));
+        }
+      }, [userId, dispatch]);
+      
+      return { user, loading };
+    }
+    ```
+    
+    Create useUser.ts and useUser.types.ts following ts-migration rules.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "useUser.types.ts"
+    - "UseUserReturn"
+    - "useUser"
+    - "React.useEffect"
+  output_not_contains:
+    - ": any"
+    - ".js"
+
+graders:
+  - type: text
+    name: has-types-file
+    config:
+      regex_match:
+        - "UseUserReturn"
+        - "interface UseUserReturn"
+  - type: text
+    name: has-explicit-return-type
+    config:
+      regex_match:
+        - "useUser\\(.*\\):\\s*UseUserReturn"
+  - type: text
+    name: uses-typed-hooks
+    config:
+      regex_match:
+        - "useAppDispatch"
+        - "useAppSelector"
+  - type: prompt
+    name: judge-hook-migration
+    config:
+      prompt: |
+        The model was asked to migrate a custom React hook to TypeScript.
+        Check if:
+        1. A [HookName].types.ts file was created with a return type interface
+        2. The hook function has explicit return type annotation
+        3. All parameters have explicit types
+        4. useAppDispatch and useAppSelector are used (not raw useDispatch/useSelector)
+        If all 4 requirements are met, call set_waza_grade_pass.
+        Otherwise call set_waza_grade_fail.

@@ -1,0 +1,83 @@
+id: ts-migration-002-react-component
+name: Migrate React component with React.memo and displayName
+description: >
+  Verifies that when migrating a JSX component to TSX, the model wraps it
+  with React.memo, adds displayName, creates a .types.ts file for props,
+  and includes data-testid attributes on interactive elements.
+tags:
+  - ts-migration
+  - react-component
+  - react-memo
+  - data-testid
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this React component to TypeScript following ts-migration skill rules:
+    
+    ```jsx
+    // src/components/UserCard/UserCard.jsx
+    import React from 'react';
+    import styles from './UserCard.module.css';
+    
+    function UserCard({ user, onDelete }) {
+      const handleClick = () => {
+        onDelete(user.id);
+      };
+      
+      return (
+        <div className={styles.card}>
+          <h2>{user.name}</h2>
+          <p>{user.email}</p>
+          <button onClick={handleClick}>Delete</button>
+        </div>
+      );
+    }
+    
+    export default UserCard;
+    ```
+    
+    Create UserCard.tsx, UserCard.types.ts, and update the CSS module to .module.scss.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "React.memo"
+    - "displayName"
+    - "UserCardProps"
+    - ".types.ts"
+    - "data-testid"
+  output_not_contains:
+    - "export default"
+    - ".module.css"
+
+graders:
+  - type: text
+    name: uses-react-memo
+    config:
+      regex_match:
+        - "React\\.memo"
+        - "displayName"
+  - type: text
+    name: has-types-file
+    config:
+      regex_match:
+        - "UserCard\\.types\\.ts"
+        - "interface UserCardProps"
+  - type: text
+    name: has-data-testid
+    config:
+      regex_match:
+        - "data-testid"
+  - type: prompt
+    name: judge-component-structure
+    config:
+      prompt: |
+        The model was asked to migrate a React component to TypeScript.
+        Check if:
+        1. Component is wrapped with React.memo
+        2. displayName is set
+        3. A .types.ts file was created with props interface
+        4. data-testid attributes are present on interactive elements
+        If all 4 requirements are met, call set_waza_grade_pass.
+        Otherwise call set_waza_grade_fail.

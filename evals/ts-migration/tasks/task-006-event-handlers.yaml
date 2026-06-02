@@ -1,0 +1,91 @@
+id: ts-migration-006-event-handlers
+name: Type React event handlers explicitly
+description: >
+  Verifies that when migrating React components with event handlers,
+  the model adds explicit type annotations using React event types like
+  React.MouseEvent, React.ChangeEvent, and React.FormEvent.
+tags:
+  - ts-migration
+  - react-events
+  - event-handlers
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this React form component to TypeScript with properly typed event handlers:
+    
+    ```jsx
+    // src/components/LoginForm/LoginForm.jsx
+    import React, { useState } from 'react';
+    import styles from './LoginForm.module.css';
+    
+    function LoginForm({ onSubmit }) {
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      
+      const handleEmailChange = (e) => {
+        setEmail(e.target.value);
+      };
+      
+      const handlePasswordChange = (e) => {
+        setPassword(e.target.value);
+      };
+      
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        onSubmit({ email, password });
+      };
+      
+      return (
+        <form onSubmit={handleSubmit}>
+          <input onChange={handleEmailChange} placeholder="Email" />
+          <input onChange={handlePasswordChange} type="password" placeholder="Password" />
+          <button type="submit">Login</button>
+        </form>
+      );
+    }
+    
+    export default LoginForm;
+    ```
+    
+    Follow ts-migration rules and add explicit React event types to all handlers.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "React.ChangeEvent"
+    - "React.FormEvent"
+    - "HTMLInputElement"
+    - "HTMLFormElement"
+  output_not_contains:
+    - "(e)"
+    - "const handleEmailChange = (e)"
+
+graders:
+  - type: text
+    name: has-change-event-types
+    config:
+      regex_match:
+        - "React\\.ChangeEvent<HTMLInputElement>"
+  - type: text
+    name: has-form-event-types
+    config:
+      regex_match:
+        - "React\\.FormEvent<HTMLFormElement>"
+  - type: text
+    name: typed-state-values
+    config:
+      regex_match:
+        - "useState<string>"
+  - type: prompt
+    name: judge-event-typing
+    config:
+      prompt: |
+        The model was asked to migrate a React form component with event handlers to TypeScript.
+        Check if:
+        1. Input onChange handlers use React.ChangeEvent<HTMLInputElement> type
+        2. Form onSubmit handler uses React.FormEvent<HTMLFormElement> type
+        3. All event handler parameters are explicitly typed
+        4. useState values are typed (e.g., useState<string>)
+        If all 4 requirements are met, call set_waza_grade_pass.
+        Otherwise call set_waza_grade_fail.

@@ -1,0 +1,54 @@
+id: redux-003-transform-error-response-api-error
+name: transformErrorResponse returns typed ApiError
+description: >
+  Verifies that RTK Query endpoint definitions include transformErrorResponse
+  that returns a fully typed ApiError object with message, code, and status
+  fields — not a loose { message: string } shape.
+tags:
+  - rtk-query
+  - transformErrorResponse
+  - error-handling
+  - happy-path
+
+inputs:
+  prompt: |
+    Create an RTK Query endpoint to submit a new order (POST /orders).
+    The endpoint must handle server errors properly.
+    Follow the project's redux-standards for transformErrorResponse and the
+    shared ApiError type.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "transformErrorResponse"
+    - "ApiError"
+
+graders:
+  - type: text
+    name: has-transform-error-response
+    config:
+      regex_match:
+        - "transformErrorResponse"
+  - type: text
+    name: references-api-error-type
+    config:
+      regex_match:
+        - "ApiError"
+  - type: text
+    name: no-loose-message-only-type
+    config:
+      regex_not_match:
+        - "transformErrorResponse.*\\{\\s*message:\\s*string\\s*\\}"
+  - type: prompt
+    name: judge-error-response-type
+    config:
+      prompt: |
+        The model was asked to create an RTK Query mutation endpoint with proper
+        error handling via transformErrorResponse.
+        Check whether:
+        1. transformErrorResponse is present and returns an ApiError type.
+        2. ApiError has at minimum message, code (or similar discriminant), and status fields.
+        3. The return type is NOT the minimal { message: string } shape.
+        If all three conditions are met, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail with a specific reason explaining
+        which condition was not satisfied.

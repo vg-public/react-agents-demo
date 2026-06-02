@@ -1,0 +1,76 @@
+id: ts-migration-003-path-aliases
+name: Fix relative imports to use path aliases
+description: >
+  Verifies that when migrating files, the model replaces long relative paths
+  with configured path aliases (@components/, @utils/, @hooks/, @store/),
+  making imports cleaner and more maintainable.
+tags:
+  - ts-migration
+  - path-aliases
+  - imports
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this TypeScript component file and fix all imports to use path aliases:
+    
+    ```typescript
+    // src/components/Dashboard/Dashboard.tsx
+    import React from 'react';
+    import { Button } from '../../../components/Button';
+    import { useUser } from '../../../hooks/useUser';
+    import { formatDate } from '../../../utils/formatDate';
+    import { selectUser } from '../../../store/userSlice';
+    import styles from './Dashboard.module.scss';
+    
+    const Dashboard: React.FC = () => {
+      const user = useUser();
+      
+      return (
+        <div className={styles.dashboard}>
+          <h1>Welcome</h1>
+          <Button>Submit</Button>
+        </div>
+      );
+    };
+    
+    export default Dashboard;
+    ```
+    
+    Apply ts-migration rules and fix all imports to use @components/, @hooks/, @utils/, @store/ aliases.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "@components/"
+    - "@hooks/"
+    - "@utils/"
+    - "@store/"
+  output_not_contains:
+    - "../../../"
+    - "../../../../"
+
+graders:
+  - type: text
+    name: uses-path-aliases
+    config:
+      regex_match:
+        - "from '@components/"
+        - "from '@hooks/"
+        - "from '@utils/"
+        - "from '@store/"
+  - type: text
+    name: removes-relative-paths
+    config:
+      regex_not_match:
+        - "from '\\.\\./"
+        - "from '\\.\\./\\.\\./\\.\\./'"
+  - type: prompt
+    name: judge-alias-replacement
+    config:
+      prompt: |
+        The model was asked to migrate a component and fix imports to use path aliases.
+        Check if all long relative paths (../, ../../, ../../../) have been replaced with
+        the appropriate path aliases (@components/, @hooks/, @utils/, @store/).
+        If all imports use path aliases correctly, call set_waza_grade_pass.
+        If any long relative paths remain, call set_waza_grade_fail.

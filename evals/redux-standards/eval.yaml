@@ -1,0 +1,38 @@
+name: redux-standards-eval
+description: >
+  Behavioral evaluation suite for redux-standards.instructions.md.
+  Verifies that the instruction file correctly guides RTK Query and Redux Toolkit
+  usage — including entity adapters, DTO mapping, selector memoization,
+  cache-tag conventions, and slice registration.
+skill: redux-standards
+version: "1.0"
+
+config:
+  trials_per_task: 1
+  timeout_seconds: 300
+  parallel: false
+  executor: copilot-sdk
+  model: claude-haiku-4.5
+  judge_model: claude-haiku-4.5
+  fail_fast: false
+
+metrics:
+  - name: task_completion
+    weight: 0.7
+    threshold: 0.8
+    description: Core instruction rules are followed in all generated code
+  - name: instruction_adherence
+    weight: 0.3
+    threshold: 0.9
+    description: Specific RTK / Redux patterns match the instructions exactly
+
+graders:
+  - type: behavior
+    name: token-budget
+    config:
+      max_tokens: 20000
+      max_duration_ms: 120000
+      max_tool_calls: 15
+
+tasks:
+  - "tasks/*.yaml"

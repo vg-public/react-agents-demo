@@ -1,0 +1,66 @@
+id: ts-migration-001-utility-function
+name: Migrate utility function with explicit types
+description: >
+  Verifies that when migrating a JavaScript utility function to TypeScript,
+  the model adds explicit parameter and return types, removes any usage,
+  and uses proper type annotations instead of implicit types.
+tags:
+  - ts-migration
+  - utility
+  - explicit-types
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this JavaScript utility function to TypeScript:
+    
+    ```javascript
+    // src/utils/formatDate.js
+    export function formatDate(date) {
+      return new Date(date).toLocaleDateString('en-US');
+    }
+    
+    export function parseQuery(queryString) {
+      const params = new URLSearchParams(queryString);
+      const result = {};
+      for (const [key, value] of params) {
+        result[key] = value;
+      }
+      return result;
+    }
+    ```
+    
+    Follow the ts-migration skill to convert to .ts with explicit types.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "formatDate"
+    - "parseQuery"
+    - "string"
+    - "Date"
+  output_not_contains:
+    - "any"
+    - ".js"
+
+graders:
+  - type: text
+    name: has-explicit-return-types
+    config:
+      regex_match:
+        - "function formatDate\\(.*\\):\\s*string"
+        - "function parseQuery\\(.*\\):\\s*Record"
+  - type: text
+    name: no-any-type
+    config:
+      regex_not_match:
+        - ":\\s*any"
+        - "any\\s*="
+  - type: prompt
+    name: judge-type-completeness
+    config:
+      prompt: |
+        The model was asked to migrate JavaScript utility functions to TypeScript.
+        Check if all function parameters and return types have explicit type annotations.
+        If all parameters and returns are typed (no implicit any), call set_waza_grade_pass.
+        If any parameter or return lacks a type annotation, call set_waza_grade_fail.

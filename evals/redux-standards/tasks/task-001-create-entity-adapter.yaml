@@ -1,0 +1,52 @@
+id: redux-001-create-entity-adapter
+name: Use createEntityAdapter for slice with entity list
+description: >
+  Verifies that when creating a Redux slice that manages a list of objects with
+  unique IDs, the model uses createEntityAdapter instead of hand-rolling a
+  normalized { byId, allIds } structure.
+tags:
+  - redux-slice
+  - createEntityAdapter
+  - happy-path
+
+inputs:
+  prompt: |
+    Create a Redux slice called `usersSlice` in TypeScript that manages a list of
+    User objects. Each User has an id (string), name (string), and email (string).
+    The slice needs to support adding users, removing a user by ID, and updating a
+    user. Follow the project's redux-standards.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "createEntityAdapter"
+    - "getSelectors"
+  output_not_contains:
+    - "byId"
+    - "allIds"
+
+graders:
+  - type: text
+    name: uses-entity-adapter
+    config:
+      regex_match:
+        - "createEntityAdapter"
+        - "getSelectors"
+  - type: text
+    name: no-hand-rolled-normalization
+    config:
+      regex_not_match:
+        - "byId\\s*:"
+        - "allIds\\s*:"
+        - "\\[\\s*id\\s*:\\s*string\\s*\\]\\s*:"
+  - type: prompt
+    name: judge-adapter-usage
+    config:
+      prompt: |
+        The model was asked to create a Redux slice for a list of Users with unique IDs.
+        Check whether the response uses createEntityAdapter from @reduxjs/toolkit.
+        If createEntityAdapter is used to initialise state and adapter selectors are
+        exported, call set_waza_grade_pass.
+        If the model used a plain object map or arrays without createEntityAdapter,
+        call set_waza_grade_fail with reason "Should use createEntityAdapter for
+        entities with stable unique IDs".

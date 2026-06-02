@@ -1,0 +1,51 @@
+id: redux-005-override-existing-false
+name: injectEndpoints always sets overrideExisting false
+description: >
+  Verifies that when creating RTK Query endpoints via apiSlice.injectEndpoints(),
+  the model always includes overrideExisting: false to prevent accidental
+  endpoint replacement at runtime.
+tags:
+  - rtk-query
+  - injectEndpoints
+  - configuration
+  - happy-path
+
+inputs:
+  prompt: |
+    Add a new RTK Query query endpoint to the base apiSlice to fetch a product
+    by ID (GET /products/:id). Use injectEndpoints as required by the project's
+    redux-standards.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "injectEndpoints"
+    - "overrideExisting"
+
+graders:
+  - type: text
+    name: has-inject-endpoints
+    config:
+      regex_match:
+        - "injectEndpoints"
+  - type: text
+    name: has-override-existing-false
+    config:
+      regex_match:
+        - "overrideExisting:\\s*false"
+  - type: text
+    name: no-override-existing-true
+    config:
+      regex_not_match:
+        - "overrideExisting:\\s*true"
+  - type: prompt
+    name: judge-inject-endpoints-config
+    config:
+      prompt: |
+        The model was asked to create an RTK Query endpoint using injectEndpoints.
+        Check whether:
+        1. injectEndpoints is called on the base apiSlice.
+        2. overrideExisting: false is explicitly set (not omitted, not true).
+        If both are correct, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail. If overrideExisting is missing or
+        set to true, include that in the failure reason.

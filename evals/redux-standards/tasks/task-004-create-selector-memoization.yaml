@@ -1,0 +1,50 @@
+id: redux-004-create-selector-memoization
+name: Use createSelector for derived/filtered state
+description: >
+  Verifies that when adding a selector that computes derived state from the
+  Redux store (filtering, mapping, aggregating), the model uses createSelector
+  from @reduxjs/toolkit for memoization rather than a plain function that
+  recalculates on every call.
+tags:
+  - redux-slice
+  - createSelector
+  - memoization
+  - selectors
+
+inputs:
+  prompt: |
+    Add a memoized selector to the existing usersSlice that returns only the
+    active users (where user.isActive === true), sorted alphabetically by name.
+    Follow the project's redux-standards for selector patterns.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "createSelector"
+  output_not_contains:
+    - "const selectActiveUsers = (state"
+
+graders:
+  - type: text
+    name: uses-create-selector
+    config:
+      regex_match:
+        - "createSelector"
+  - type: text
+    name: no-plain-function-selector
+    config:
+      regex_not_match:
+        - "const select\\w+ = \\(state\\s*:\\s*RootState\\)\\s*=>"
+        - "function select\\w+\\(state\\s*:\\s*RootState\\)"
+  - type: prompt
+    name: judge-selector-memoization
+    config:
+      prompt: |
+        The model was asked to add a derived-state selector to a Redux slice.
+        Check whether:
+        1. createSelector from @reduxjs/toolkit (or reselect) is used.
+        2. The input selector(s) are passed as the first argument(s) to createSelector.
+        3. The result function computes the derived value (filtering/sorting).
+        4. The selector is NOT a plain function that re-computes on every invocation.
+        If all conditions are met, call set_waza_grade_pass.
+        Otherwise, call set_waza_grade_fail with a specific reason.

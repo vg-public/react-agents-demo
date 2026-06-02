@@ -1,0 +1,73 @@
+id: ts-migration-004-remove-any-types
+name: Replace any types with proper type annotations
+description: >
+  Verifies that when migrating JavaScript code with implicit any types,
+  the model replaces them with proper type annotations or unknown + type guards,
+  never leaving bare `any` in migrated code.
+tags:
+  - ts-migration
+  - no-any
+  - type-safety
+  - happy-path
+
+inputs:
+  prompt: |
+    Migrate this JavaScript code to TypeScript, removing all implicit `any` types:
+    
+    ```javascript
+    // src/utils/apiClient.js
+    export function fetchData(url) {
+      return fetch(url).then(response => response.json());
+    }
+    
+    export function mapResponse(data) {
+      if (!data) return null;
+      return {
+        id: data.id,
+        name: data.name,
+        created: new Date(data.createdAt)
+      };
+    }
+    
+    export function handleError(error) {
+      console.error('Error:', error.message);
+      return { success: false, error: error.message };
+    }
+    ```
+    
+    Follow ts-migration skill: add explicit return types, replace all implicit any.
+
+expected:
+  should_trigger: true
+  output_contains:
+    - "string"
+    - "Promise"
+    - "unknown"
+    - "Error"
+  output_not_contains:
+    - ": any"
+    - "any ="
+
+graders:
+  - type: text
+    name: no-bare-any
+    config:
+      regex_not_match:
+        - ":\\s*any"
+        - "any\\s*="
+        - "<any>"
+        - "as any"
+  - type: text
+    name: has-explicit-returns
+    config:
+      regex_match:
+        - "\\):\\s*Promise"
+        - "\\):\\s*\\{"
+  - type: prompt
+    name: judge-any-removal
+    config:
+      prompt: |
+        The model was asked to migrate JavaScript to TypeScript and remove all `any` types.
+        Check if any instances of `: any` or bare `any` remain in the code.
+        If no `any` types are present and all types are explicit, call set_waza_grade_pass.
+        If any `any` remains, call set_waza_grade_fail.
