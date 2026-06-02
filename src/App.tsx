@@ -1,11 +1,13 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { memo, useState, type FC } from 'react';
 
-function App() {
-  const [count, setCount] = useState(0)
+import reactLogo from './assets/react.svg';
+import viteLogo from './assets/vite.svg';
+import heroImg from './assets/hero.png';
+import type { AppProps } from './App.types';
+import './App.css';
+
+const App: FC<AppProps> = memo(() => {
+  const [count, setCount] = useState<number>(0);
 
   return (
     <>
@@ -18,13 +20,15 @@ function App() {
         <div>
           <h1>Get started</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
           </p>
         </div>
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={(): void => {
+            setCount((previousCount: number): number => previousCount + 1);
+          }}
         >
           Count is {count}
         </button>
@@ -116,7 +120,9 @@ function App() {
       <div className="ticks"></div>
       <section id="spacer"></section>
     </>
-  )
-}
+  );
+});
 
-export default App
+App.displayName = 'App';
+
+export { App };
